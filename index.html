@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="pageTitle">Happy 5th Birthday, Champ! 🎉</title>
+<meta name="description" content="A ridiculous, over-the-top, neon 3D birthday website for a legendary 5 year old.">
+
+<!-- Fonts: Fredoka = playful display headlines, Quicksand = friendly body, Poppins = utility/labels -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ EDIT ZONE ============
+     Change the birthday kid's name / age / photos in ONE place:
+     -> script.js  →  const BIRTHDAY_CONFIG = { ... }
+     Photos go in  -> images/photo1.jpg , images/photo2.jpg
+     Music goes in -> assets/music.mp3
+     ==================================== -->
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Global background layers (sit behind everything, fixed) -->
+<div class="bg-layers" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <canvas id="starCanvas"></canvas>
+  <div class="fireflies" id="fireflies"></div>
+  <div class="floating-balloons" id="bgBalloons"></div>
+  <div class="glow-orb glow-orb--pink"></div>
+  <div class="glow-orb glow-orb--cyan"></div>
+  <div class="glow-orb glow-orb--gold"></div>
+  <div class="grain"></div>
+</div>
+
+<!-- Confetti + Fireworks canvases (full screen overlay, pointer-events none) -->
+<canvas id="confettiCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+<canvas id="fireworksCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- Flash overlay for surprise button -->
+<div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+
+<!-- ================= CINEMATIC INTRO ================= -->
+<section id="intro" class="intro">
+  <div class="intro-stars" id="introStars"></div>
+  <div class="intro-content">
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Play birthday music">
+      <span class="music-btn__icon">🎵</span>
+      <span class="music-btn__label">Play Birthday Music</span>
+    </button>
+    <p class="intro-typewriter" id="typewriterText" aria-live="polite"></p>
+    <div class="intro-skip">
+      <button class="skip-btn" id="skipIntroBtn" type="button">Skip Intro ⏩</button>
+    </div>
+  </div>
+  <div class="intro-vignette"></div>
+</section>
+
+<!-- ================= MAIN SITE ================= -->
+<main id="mainSite" class="main-site">
+
+  <!-- audio element -->
+  <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-fireworks-bg" id="heroFireworksBg"></div>
+
+    <div class="balloon-field" id="heroBalloons" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="cake-stage">
+        <div class="cake-3d" id="cake3d">
+          <div class="cake-layer cake-layer--bottom">
+            <div class="face front"></div><div class="face back"></div>
+            <div class="face left"></div><div class="face right"></div>
+            <div class="face top"></div>
+          </div>
+          <div class="cake-layer cake-layer--mid">
+            <div class="face front"></div><div class="face back"></div>
+            <div class="face left"></div><div class="face right"></div>
+            <div class="face top"></div>
+          </div>
+          <div class="cake-layer cake-layer--top">
+            <div class="face front"></div><div class="face back"></div>
+            <div class="face left"></div><div class="face right"></div>
+            <div class="face top"></div>
+          </div>
+          <div class="cake-drip cake-drip--1"></div>
+          <div class="cake-drip cake-drip--2"></div>
+          <div class="cake-drip cake-drip--3"></div>
+          <div class="candles" id="candles">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+          <div class="cake-shadow"></div>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="glow-text">HAPPY BIRTHDAY</span>
+        <span class="glow-text glow-text--accent" id="heroName">CHAMP 🎉</span>
+      </h1>
+      <p class="hero-subtitle">Official Trouble Maker Since <span id="birthYear">2021</span> 😎</p>
+
+      <button class="btn btn--surprise btn--hero" id="openSurpriseBtn" type="button">
+        <span class="btn__ripple"></span>
+        <span class="btn__text">🎁 Open Surprise</span>
+      </button>
+
+      <div class="scroll-hint">
+        <span>scroll for chaos</span>
+        <span class="scroll-hint__arrow">↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHOTO GALLERY ================= -->
+  <section class="section gallery-section" id="gallery">
+    <h2 class="section-title"><span>📸</span> Evidence Of Cuteness</h2>
+    <p class="section-sub">(exhibit A &amp; exhibit B, your honor)</p>
+
+    <div class="gallery-grid">
+      <div class="photo-card" data-tilt>
+        <div class="photo-card__inner">
+          <img src="images/photo1.jpg" alt="Birthday photo one" loading="lazy">
+          <div class="photo-card__shine"></div>
+          <div class="photo-card__glow"></div>
+        </div>
+        <p class="photo-card__caption">Caught being adorable</p>
+      </div>
+
+      <div class="photo-card" data-tilt>
+        <div class="photo-card__inner">
+          <img src="images/photo2.jpg" alt="Birthday photo two" loading="lazy">
+          <div class="photo-card__shine"></div>
+          <div class="photo-card__glow"></div>
+        </div>
+        <p class="photo-card__caption">Plotting something, probably</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FUNNY TITLES ================= -->
+  <section class="section funny-section" id="funny">
+    <h2 class="section-title"><span>🏆</span> Official Titles Earned</h2>
+    <p class="section-sub">(all self-appointed, all deserved)</p>
+
+    <div class="funny-grid">
+      <div class="funny-card" style="--delay:0s; --hue:320;">
+        <div class="funny-card__icon">😂</div>
+        <h3>Professional Chocolate Destroyer</h3>
+        <p>Leaves no wrapper behind. Ever.</p>
+      </div>
+      <div class="funny-card" style="--delay:0.1s; --hue:200;">
+        <div class="funny-card__icon">😴</div>
+        <h3>Sleep Champion</h3>
+        <p>Undefeated in the 8pm bedtime negotiations.</p>
+      </div>
+      <div class="funny-card" style="--delay:0.2s; --hue:270;">
+        <div class="funny-card__icon">🚀</div>
+        <h3>Future Superhero</h3>
+        <p>Cape optional. Confidence mandatory.</p>
+      </div>
+      <div class="funny-card" style="--delay:0.3s; --hue:45;">
+        <div class="funny-card__icon">🍫</div>
+        <h3>Candy Collector</h3>
+        <p>Has a stash. Will not disclose location.</p>
+      </div>
+      <div class="funny-card" style="--delay:0.4s; --hue:130;">
+        <div class="funny-card__icon">🎮</div>
+        <h3>Mini Boss</h3>
+        <p>Runs the household. Everyone just lives here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FUN COUNTERS ================= -->
+  <section class="section counter-section" id="counters">
+    <h2 class="section-title"><span>📊</span> Official Statistics</h2>
+    <p class="section-sub">(independently verified by absolutely no one)</p>
+
+    <div class="counter-grid">
+      <div class="counter-card">
+        <div class="counter-number" data-target="999999" data-suffix="+">0</div>
+        <div class="counter-label">Candies Eaten</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="500" data-suffix="+">0</div>
+        <div class="counter-label">Toys Destroyed</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="100000" data-suffix="%">0</div>
+        <div class="counter-label">Mischief Level</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number counter-number--infinite">∞</div>
+        <div class="counter-label">Cuteness ❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEMORY TIMELINE ================= -->
+  <section class="section timeline-section" id="timeline">
+    <h2 class="section-title"><span>🕰️</span> The Legend, So Far</h2>
+    <p class="section-sub">(five years of unforgettable chaos)</p>
+
+    <div class="timeline">
+      <div class="timeline__line" aria-hidden="true"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-item__dot">👶</div>
+        <div class="timeline-item__card"><h3>Spawned</h3><p>A tiny legend enters the chat.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-item__dot">🚶</div>
+        <div class="timeline-item__card"><h3>Learned Walking</h3><p>Immediately used it to run from bath time.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-item__dot">🍫</div>
+        <div class="timeline-item__card"><h3>First Chocolate Victory</h3><p>Never looked back. Never will.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-item__dot">😂</div>
+        <div class="timeline-item__card"><h3>Became Family Boss</h3><p>Promotion approved by unanimous adorable vote.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-item__dot">🎂</div>
+        <div class="timeline-item__card timeline-item__card--final"><h3>Turned 5</h3><p>Level up. New abilities unlocked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SURPRISE ZONE ================= -->
+  <section class="section surprise-section" id="surprise">
+    <h2 class="section-title"><span>⚠️</span> Danger Zone</h2>
+    <p class="section-sub">(we warned you)</p>
+
+    <button class="btn btn--surprise btn--danger" id="dangerBtn" type="button">
+      <span class="btn__ripple"></span>
+      <span class="btn__text">Click At Your Own Risk</span>
+    </button>
+
+    <p class="surprise-message" id="surpriseMessage" aria-live="polite"></p>
+  </section>
+
+  <!-- ================= ENDING ================= -->
+  <section class="ending" id="ending">
+    <div class="ending-inner">
+      <p class="ending-eyebrow">THE END. OR IS IT.</p>
+      <h2 class="ending-title">Happy 5th Birthday<br>Little Champion <span class="heart">❤️</span></h2>
+      <p class="ending-sub">May the chaos continue for many more years.</p>
+      <button class="btn btn--surprise btn--ending" id="replayBtn" type="button">
+        <span class="btn__ripple"></span>
+        <span class="btn__text">🔁 Relive The Chaos</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Made with 🍫 chocolate fingerprints and way too much love.</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
